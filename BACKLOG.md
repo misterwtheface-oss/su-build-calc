@@ -220,6 +220,10 @@ a decompile → write `_su_extract/code/HANDOFF_<topic>.md` and don't guess.
   **2026-10-17:** asked in `_su_extract/code/HANDOFF_macro_trait_order.md` (list source, stored parameter = id or name, Hydranox order).
 
 ## Feature ideas (user backlog, not started)
+- [ ] **Directed synergies on the shared synergy-graph scripts** (2026-12-01, rule A-synergy-graph). The synergy view
+  counts shared tags only. Taxonomy v2 Role / Phase already encode direction: map code-tier tags to produce / consume
+  rows (`skill_vault/synergy-graph/references/data-contract.md`), link with sg_link.py, show Feeds / Fed by; the
+  shared-tag matrix stays as the summary. LLM-tier tags stay leads.
 - [ ] **Consolidation review** (user 2026-10-19). Sweep the app for near-identical elements that each have their own
   implementation, and fold each set into one shared implementation. Precedents: the **shared spell container**
   (`spellRow` / `spellGemCard`: one spell row for the Spell, Artifact and Nether Stone wizards and the library preview,
