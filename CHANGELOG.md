@@ -4,6 +4,18 @@ Every dated change entry, newest first (moved verbatim from Progress.md on 2026-
 to their own section and sorted by their date). Current state and open work: `Progress.md`, `BACKLOG.md`.
 New entries go at the TOP.
 
+## 2026-12-12 — Moving to siralim.misterwtheface.com (Cloudflare Pages)
+- The shared `misterwtheface-oss.github.io` host returned GitHub's "Rate limit exceeded" page for every app. The
+  Companion moves to its own address, https://siralim.misterwtheface.com (Cloudflare Pages project `siralim-companion`,
+  no bandwidth cap).
+- `.github/workflows/deploy-site.yml`: every push to master stages the served files (`tools/stage-site.mjs`, fails on a
+  missing referenced file), deploys with wrangler, attaches the domain once, smoke-checks. Needs repo secrets
+  `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
+- Saved-data carry-over: `index.html` imports `subc-import=` from the hash (keys already saved win), sent by the old
+  address's forwarding page (`tools/github-io-forward/`: keeps `#b=` build links, clears the old service worker).
+  The old address switches to the forwarder only once the new one serves.
+- Android shell (`app/capacitor.config.json`) points at the new address.
+
 ## 2026-11-22 — Realm yields: every Yield row expands to its sources
 - Realms → realm → Yield: every row with a value (Treasure, Resources, Emblems, boosts, Golem / Dumpling, ...) now
   expands to what makes it up, largest first: each realm object plus Treasure Chests, Resource Nodes, Breakable Objects,

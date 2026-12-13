@@ -3,8 +3,8 @@
   "appName": "SU Build Calc",
   "webDir": "www",
   "server": {
-    "//": "OPTION B — the shell loads the LIVE GitHub Pages site, so content updates ship via a normal `git push` (no store re-release). Native layer (ads/billing) still needs a release only when IT changes. Switch to a bundled build by removing this `server` block and pointing webDir at the copied site.",
-    "url": "https://misterwtheface-oss.github.io/su-build-calc/",
+    "//": "OPTION B — the shell loads the LIVE site, so content updates ship via a normal `git push` (no store re-release). Native layer (ads/billing) still needs a release only when IT changes. Switch to a bundled build by removing this `server` block and pointing webDir at the copied site.",
+    "url": "https://siralim.misterwtheface.com/",
     "androidScheme": "https",
     "cleartext": false
   },

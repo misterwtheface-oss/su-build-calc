@@ -70,6 +70,26 @@
   <div id="overlay-root" class="hidden"></div>
   <div id="detail-overlay-root" class="hidden"></div>
 
+  <!-- Saved-data carry-over from the old github.io address: its forwarding page appends
+       subc-import=<base64url JSON of its subc.* localStorage> to the hash. Keys already saved
+       here win. Runs before app.js so a #b= build link is still read normally. -->
+  <script>
+    (() => {
+      const m = location.hash.match(/(^#|&)subc-import=([A-Za-z0-9_-]+)/);
+      if (!m) return;
+      try {
+        const b64 = m[2].replace(/-/g, "+").replace(/_/g, "/");
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const saved = JSON.parse(new TextDecoder().decode(bytes));
+        for (const [k, v] of Object.entries(saved)) {
+          if (k.startsWith("subc.") && localStorage.getItem(k) == null) localStorage.setItem(k, v);
+        }
+      } catch (e) { console.error("saved-data carry-over failed", e); }
+      const rest = location.hash.replace(m[0], m[1] === "&" ? "" : "#").replace(/^#&/, "#");
+      history.replaceState(null, "", location.pathname + location.search + (rest === "#" ? "" : rest));
+    })();
+  </script>
+
   <script src="data.js?v=0c12dc1f"></script>
   <script src="effects.js?v=42faedc5"></script>
   <script src="buildio.js?v=9b9fa8b0"></script>

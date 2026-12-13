@@ -4,6 +4,11 @@ Standing decisions the user made about how the app models the game. Don't "fix" 
 the assistant's working notes on 2026-10-08 (they existed nowhere in the repo). Add new rulings here when they're made.
 Taxonomy category definitions themselves live in `TAXONOMY.md`.
 
+## Hosting: own domain (2026-12-12)
+- The Companion lives at **https://siralim.misterwtheface.com** on Cloudflare Pages (user's domain, one subdomain per
+  app so traffic is counted per app). The old github.io address forwards there and carries saved builds along.
+  Replaces "live on GitHub Pages" (A-autodeploy) for this app; deploy stays automatic on push to master.
+
 ## Creature-owned spell gems and artifacts (2026-11-02)
 - A creature owns its spell gems and artifact (stored on the party slot). The Spell Gems and Artifacts libraries are saved
   designs: Equip copies a design onto the creature, with no link back (user picked "copy", not "stay linked"). Saving to

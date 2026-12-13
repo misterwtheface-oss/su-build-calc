@@ -6,6 +6,9 @@ Restructured 2026-10-08; the previous 219 KB version is kept verbatim in `archiv
 ## LIVE
 Deployed at **https://misterwtheface-oss.github.io/su-build-calc/** (repo `misterwtheface-oss/su-build-calc`,
 Pages on `master`/root, Cloudflare analytics active with the shared github.io token). Auto-deploys on push.
+**Moving (2026-12-12, DECISIONS § Hosting):** to https://siralim.misterwtheface.com via `.github/workflows/deploy-site.yml`
+(Cloudflare Pages `siralim-companion`). Waiting on repo secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`; once the
+new address serves, publish `tools/github-io-forward/` as branch `github-io-forward` and switch GitHub Pages to it.
 No verify-before-push ceremony (no real users yet) — but every change is checked before commit with `node tools/effects_test.mjs`,
 `node tools/buildio_test.mjs` and the headless-Chrome runner `node tools/smoke.mjs off HYDRANOX <check module>` (example
 check: `tools/smoke_relic_rows.mjs`; creature-owned gems/artifacts: `node tools/smoke_owned_gear_seed.mjs data.js seed.json`, then `SEED=seed.json node tools/smoke.mjs off HYDRANOX tools/smoke_owned_gear.mjs`). Independent-dodge link: `tools/smoke_dodge_link.mjs`. Relic rank drop-down gaps vs rank text: `node tools/relic_rows_coverage.mjs`. Shipped tags by name / tag-value counts / diff vs an older data.js: `node tools/data_query.mjs`. The old jsdom suite lived only in a session scratchpad and is gone (2026-11-01).
