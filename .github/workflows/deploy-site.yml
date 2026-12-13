@@ -60,6 +60,21 @@ jobs:
           echo "$res" | jq '{success, errors}'
           echo "$res" | jq -e '.success' >/dev/null || echo "::warning::could not attach $SITE_DOMAIN (token needs Pages edit; attach it in the dashboard instead)"
 
+      - name: DNS record for the domain (create once; attaching via the API does not add it)
+        run: |
+          cf="https://api.cloudflare.com/client/v4"
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          zone=$(curl -fsS -H "$auth" "$cf/zones?name=${SITE_DOMAIN#*.}" | jq -r '.result[0].id // empty')
+          if [ -z "$zone" ]; then echo "::warning::zone ${SITE_DOMAIN#*.} not visible to the token (needs Zone DNS edit)"; exit 0; fi
+          if curl -fsS -H "$auth" "$cf/zones/$zone/dns_records?name=$SITE_DOMAIN" | jq -e '.result | length > 0' >/dev/null; then
+            echo "DNS record for $SITE_DOMAIN exists"; exit 0
+          fi
+          res=$(curl -sS -X POST -H "$auth" -H "Content-Type: application/json" \
+            --data "{\"type\":\"CNAME\",\"name\":\"$SITE_DOMAIN\",\"content\":\"$PAGES_PROJECT.pages.dev\",\"proxied\":true}" \
+            "$cf/zones/$zone/dns_records")
+          echo "$res" | jq '{success, errors}'
+          echo "$res" | jq -e '.success' >/dev/null || echo "::warning::could not create the DNS record for $SITE_DOMAIN"
+
       - name: smoke check
         run: |
           for url in "https://$PAGES_PROJECT.pages.dev/" "https://$SITE_DOMAIN/"; do
