@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siralim Ultimate — Companion has moved</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://siralim.misterwtheface.com/">
+  <noscript><meta http-equiv="refresh" content="0; url=https://siralim.misterwtheface.com/"></noscript>
+  <style>body{background:#1a1024;color:#e8e0f0;font:16px system-ui,sans-serif;text-align:center;padding:3em 1em}a{color:#f2a908}</style>
+  <!-- Forwarder served from the old misterwtheface-oss.github.io/su-build-calc/ address (also as 404.html).
+       Keeps the build link (#b=) and carries this address's saved data (subc.* localStorage) along in
+       the hash; the new site imports keys it does not have yet. Clears the old service worker + caches. -->
+  <script>
+    (async () => {
+      const NEW = "https://siralim.misterwtheface.com/";
+      let hash = location.hash;
+      try {
+        const saved = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("subc.")) saved[k] = localStorage.getItem(k);
+        }
+        if (Object.keys(saved).length) {
+          const bytes = new TextEncoder().encode(JSON.stringify(saved));
+          let bin = "";
+          for (const b of bytes) bin += String.fromCharCode(b);
+          const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          hash = (hash && hash !== "#" ? hash + "&" : "#") + "subc-import=" + b64;
+        }
+      } catch (e) { console.error(e); }
+      try {
+        const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+        await Promise.all(regs.map((r) => r.unregister()));
+        if (self.caches) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+      } catch (e) { console.error(e); }
+      location.replace(NEW + location.search + hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>The Siralim Ultimate Companion has moved to<br><a href="https://siralim.misterwtheface.com/">siralim.misterwtheface.com</a></p>
+</body>
+</html>
