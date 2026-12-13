@@ -5,6 +5,11 @@ Progress.md; original text kept, with a status note where later work changed thi
 recorded in `CHANGELOG.md`. Full pre-consolidation text: `archive/Progress_until_2026-10-08.md`.
 Extract-side research questions live in `_su_extract/RESUME.md`.
 
+## Hosting follow-ups (2026-12-12)
+- [ ] Analytics on siralim.misterwtheface.com: the beacon still carries the shared github.io token; turn on Web
+  Analytics for Cloudflare Pages project `siralim-companion` (dashboard toggle, or a token with Analytics edit), then
+  swap or drop the beacon.
+
 ## Realm yields: user calls to confirm (2026-11-22)
 - [ ] Realm quest: also count its 5 treasure bundles per floor in Treasure? (only its +200 Favor is counted now)
 - [ ] Full value mode: shared rewards on both branches count once; Fruit / Squash / Tarot buff-debuff once per floor;
